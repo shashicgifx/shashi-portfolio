@@ -21,67 +21,67 @@ const WORK_CATEGORIES_DATA = [
       {
         title: "Titan Watch Commercial",
         description: "Cinematic commercial for Titan timepieces with dynamic motion and lighting.",
-        url: "./videos/ai-ad-films/titannn.mp4",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/titannn.mp4",
         poster: "./assets/thumbnails/thumb_titannn.jpg"
       },
       {
         title: "Dior Luxury Bag Campaign",
         description: "High-fashion AI generative commercial featuring elegant cinematic compositions.",
-        url: "./videos/ai-ad-films/Dior Bag.mp4",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/Dior.Bag.mp4",
         poster: "./assets/thumbnails/thumb_dior_bag.jpg"
       },
       {
         title: "Apple Newton Commercial",
         description: "Retro-futuristic brand commercial spot with dynamic kinetic framing.",
-        url: "./videos/ai-ad-films/APPLE NEWTON AD.mp4",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/APPLE.NEWTON.AD.mp4",
         poster: "./assets/thumbnails/thumb_apple_newton.jpg"
       },
       {
         title: "Nightcrew AI SaaS Product Film",
         description: "Modern digital product promo highlighting AI SaaS workflow automation.",
-        url: "./videos/ai-ad-films/Nightcrew_AI_SaaS_Product_Video_Shahi_Singh.mp4",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/Nightcrew_AI_SaaS_Product_Video_Shahi_Singh.mp4",
         poster: "./assets/thumbnails/thumb_nightcrew.jpg"
       },
       {
         title: "Vaara Brand Commercial",
         description: "Story-driven commercial film featuring atmospheric visuals and styling.",
-        url: "./videos/ai-ad-films/Vaara.mp4",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/Vaara.mp4",
         poster: "./assets/thumbnails/thumb_vaara.jpg"
       },
       {
         title: "Alien Sci-Fi Cinematic",
         description: "Generative sci-fi trailer sequence with intense atmosphere and VFX pacing.",
-        url: "./videos/ai-ad-films/final alien mp4.mp4",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/final.alien.mp4.mp4",
         poster: "./assets/thumbnails/thumb_final_alien.jpg"
       },
       {
         title: "Ice Cream Delight Commercial",
         description: "Vibrant and playful confectionery spot with rich macro close-ups.",
-        url: "./videos/ai-ad-films/ice cream.mp4",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/ice.cream.mp4",
         poster: "./assets/thumbnails/thumb_ice_cream.jpg"
       },
       {
         title: "Monster Energy Promo",
         description: "High-octane action commercial with fast-paced rhythm and sound design.",
-        url: "./videos/ai-ad-films/monster drink-.mp4",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/monster.drink-.mp4",
         poster: "./assets/thumbnails/thumb_monster_drink.jpg"
       },
       {
         title: "Amazon Ad Campaign",
         description: "E-commerce commercial visual sequence with product narrative rhythm.",
-        url: "./videos/ai-ad-films/amzone.mp4",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/amzone.mp4",
         poster: "./assets/thumbnails/thumb_amzone.jpg"
       },
       {
         title: "Chocolate Artisanal Ad",
         description: "Rich textural commercial spot with smooth camera sweeps and appetizing motion.",
-        url: "./videos/ai-ad-films/choclate B ad.mp4",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/choclate.B.ad.mp4",
         poster: "./assets/thumbnails/thumb_choclate_b.jpg"
       },
       {
         title: "Protiwon Health Commercial",
         description: "Wellness and nutrition brand ad focused on vitality and energy.",
-        url: "./videos/ai-ad-films/PROTIWON.mp4",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/PROTIWON.mp4",
         poster: "./assets/thumbnails/thumb_protiwon.jpg"
       }
     ]
