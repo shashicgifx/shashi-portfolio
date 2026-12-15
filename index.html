@@ -10,8 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Patrick+Hand&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   
-  <!-- GSAP for authentic 240Hz physics simulation and smooth transitions -->
+  <!-- GSAP + ScrollTrigger + Lenis Smooth Scroll for cinematic editorial motion -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
   <style>
     /* ==========================================================================
@@ -2170,6 +2172,96 @@
       }
     }
 
+    /* ==========================================================================
+       EL DOMINICO-INSPIRED CINEMATIC MOTION ENHANCEMENTS
+       ========================================================================== */
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+
+    /* Bottom-to-top fill sweep on pill buttons */
+    .nav-sketch-pill,
+    .cat-filter-pill,
+    .form-submit-btn {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .nav-sketch-pill::before,
+    .cat-filter-pill::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #111;
+      transform: translateY(105%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -1;
+      border-radius: inherit;
+    }
+
+    .nav-sketch-pill:hover::before,
+    .cat-filter-pill:not(.active):hover::before {
+      transform: translateY(0%);
+    }
+
+    .nav-sketch-pill:hover,
+    .cat-filter-pill:not(.active):hover {
+      color: #FFE500 !important;
+      border-color: #111;
+    }
+
+    /* Word-by-word scroll opacity scrub spans */
+    .scrub-word {
+      display: inline-block;
+      will-change: opacity;
+    }
+
+    /* Subtle ambient float on sticky tape tags */
+    @keyframes gentleFloat {
+      0%, 100% { transform: rotate(-2deg) translateY(0px); }
+      50% { transform: rotate(-1deg) translateY(-4px); }
+    }
+
+    .about-tape-tag,
+    .direct-cat-sticky {
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    /* Smooth arrow slide on interactive links */
+    .notebook-social-link,
+    .about-exp-card,
+    .about-skill-pill {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.25s ease;
+    }
+
+    .about-skill-pill:hover {
+      transform: translateY(-3px) scale(1.04);
+      background: #FFE500;
+      border-color: #111;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about-tape-tag,
+      .direct-cat-sticky {
+        animation: none !important;
+      }
+      .nav-sketch-pill::before,
+      .cat-filter-pill::before {
+        display: none !important;
+      }
+    }
+
   </style>
   <script src="./categories-data.js"></script>
 </head>
@@ -3090,20 +3182,26 @@
       }
       requestAnimationFrame(renderCursor);
 
-      // Category cards hover -> Show "VIEW ↗"
-      const catCards = document.querySelectorAll('.category-card');
-      catCards.forEach(card => {
-        card.addEventListener('mouseenter', () => {
-          cursor.classList.add('cursor-card-hover');
-          if (cursorText) cursorText.textContent = 'VIEW ↗';
+      // Direct media capsules hover -> Show "PLAY ▶" or "VIEW ↗"
+      const directListEl = document.getElementById('directCategoriesList');
+      if (directListEl) {
+        directListEl.addEventListener('mouseover', e => {
+          const frame = e.target.closest('.direct-media-frame');
+          if (frame && !frame.classList.contains('is-playing')) {
+            cursor.classList.add('cursor-card-hover');
+            if (cursorText) cursorText.textContent = frame.classList.contains('is-photo') ? 'VIEW ↗' : 'PLAY ▶';
+          }
         });
-        card.addEventListener('mouseleave', () => {
-          cursor.classList.remove('cursor-card-hover');
+        directListEl.addEventListener('mouseout', e => {
+          const frame = e.target.closest('.direct-media-frame');
+          if (frame && (!e.relatedTarget || !frame.contains(e.relatedTarget))) {
+            cursor.classList.remove('cursor-card-hover');
+          }
         });
-      });
+      }
 
       // Buttons, links, and clickable items hover
-      const interactiveEls = document.querySelectorAll('button, a, .nav-sketch-pill, .tool-pill');
+      const interactiveEls = document.querySelectorAll('button, a, .nav-sketch-pill, .tool-pill, .about-skill-pill');
       interactiveEls.forEach(el => {
         el.addEventListener('mouseenter', () => {
           if (!cursor.classList.contains('cursor-card-hover')) {
@@ -3114,6 +3212,222 @@
           cursor.classList.remove('cursor-btn-hover');
         });
       });
+    })();
+
+    /* ==========================================================================
+       EL DOMINICO-STYLE CINEMATIC MOTION ENGINE (LENIS + GSAP SCROLLTRIGGER)
+       ========================================================================== */
+    (function initElDominicoMotion() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (typeof gsap === 'undefined') return;
+
+      if (typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      // 1. Lenis Smooth Inertial Scrolling
+      if (typeof Lenis !== 'undefined') {
+        const lenis = new Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 0.95
+        });
+
+        if (typeof ScrollTrigger !== 'undefined') {
+          lenis.on('scroll', ScrollTrigger.update);
+        }
+
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        // Smooth anchor navigation via Lenis
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', (e) => {
+            const targetId = anchor.getAttribute('href');
+            if (targetId && targetId.length > 1) {
+              const targetEl = document.querySelector(targetId);
+              if (targetEl) {
+                e.preventDefault();
+                lenis.scrollTo(targetEl, { offset: -20 });
+              }
+            }
+          });
+        });
+
+        window.__lenis = lenis;
+      }
+
+      // 2. Staggered Multi-Stage Hero Entrance (Optical Blur-to-Sharp)
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      heroTl
+        .from('.nav-header', {
+          y: -24,
+          opacity: 0,
+          filter: 'blur(8px)',
+          duration: 0.75,
+          clearProps: 'filter,transform'
+        }, 0.05)
+        .from('.hero-bg-word1', {
+          x: -50,
+          opacity: 0,
+          filter: 'blur(12px)',
+          duration: 0.9,
+          clearProps: 'filter,transform'
+        }, 0.12)
+        .from('.hero-bg-word2', {
+          x: 50,
+          opacity: 0,
+          filter: 'blur(12px)',
+          duration: 0.9,
+          clearProps: 'filter,transform'
+        }, 0.18)
+        .from('.lanyard-stage-wrap', {
+          y: -36,
+          opacity: 0,
+          duration: 0.95,
+          ease: 'power4.out',
+          clearProps: 'transform'
+        }, 0.15)
+        .from('.hero-name-heading', {
+          y: 30,
+          opacity: 0,
+          filter: 'blur(10px)',
+          duration: 0.85,
+          clearProps: 'filter,transform'
+        }, 0.35)
+        .from('.hero-name-sub', {
+          y: 20,
+          opacity: 0,
+          filter: 'blur(8px)',
+          duration: 0.8,
+          clearProps: 'filter,transform'
+        }, 0.48);
+
+      if (typeof ScrollTrigger === 'undefined') return;
+
+      // 3. Subtle Hero Typography Scroll Parallax
+      gsap.to('.hero-bg-text-wrap', {
+        y: 65,
+        opacity: 0.45,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.8
+        }
+      });
+
+      // 4. Word-by-Word Scroll Opacity Scrub on About Bio (El Dominico // ABOUT style)
+      const bioEl = document.querySelector('.about-bio-para');
+      if (bioEl) {
+        const words = bioEl.textContent.trim().split(/\s+/);
+        bioEl.innerHTML = words.map(w => `<span class="scrub-word">${w}</span>`).join(' ');
+        const wordSpans = bioEl.querySelectorAll('.scrub-word');
+
+        gsap.fromTo(wordSpans,
+          { opacity: 0.2 },
+          {
+            opacity: 1,
+            stagger: 0.03,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: bioEl,
+              start: 'top 85%',
+              end: 'bottom 58%',
+              scrub: 0.6
+            }
+          }
+        );
+      }
+
+      // 5. Optical Blur-to-Sharp Scroll Reveals for Major Sections
+      const blurRevealSelectors = [
+        '.about-header-band',
+        '.about-card-container',
+        '.showcase-header',
+        '.video-player-card',
+        '.works-header',
+        '.cat-filter-bar',
+        '.camera-box',
+        '.notebook-card'
+      ];
+
+      blurRevealSelectors.forEach(sel => {
+        document.querySelectorAll(sel).forEach(el => {
+          gsap.from(el, {
+            y: 34,
+            opacity: 0,
+            filter: 'blur(10px)',
+            duration: 0.85,
+            ease: 'power3.out',
+            clearProps: 'filter,transform',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true
+            }
+          });
+        });
+      });
+
+      // 6. Staggered Timeline Cards, Skill Pills & Contact Form Fields
+      gsap.from('.about-exp-card', {
+        x: -24,
+        opacity: 0,
+        filter: 'blur(6px)',
+        duration: 0.7,
+        stagger: 0.14,
+        ease: 'power3.out',
+        clearProps: 'filter,transform',
+        scrollTrigger: {
+          trigger: '.about-exp-timeline',
+          start: 'top 85%',
+          once: true
+        }
+      });
+
+      gsap.from('.about-skill-pill', {
+        y: 14,
+        scale: 0.92,
+        opacity: 0,
+        duration: 0.45,
+        stagger: 0.035,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '.about-skills-wrap',
+          start: 'top 86%',
+          once: true
+        }
+      });
+
+      gsap.from('.notebook-card .form-group, .notebook-card .form-submit-btn', {
+        y: 20,
+        opacity: 0,
+        filter: 'blur(5px)',
+        duration: 0.65,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'filter,transform',
+        scrollTrigger: {
+          trigger: '.contact-form',
+          start: 'top 85%',
+          once: true
+        }
+      });
+
+      // Refresh ScrollTrigger when category filter changes
+      const filterBarEl = document.getElementById('catFilterBar');
+      if (filterBarEl) {
+        filterBarEl.addEventListener('click', () => {
+          setTimeout(() => ScrollTrigger.refresh(), 120);
+        });
+      }
     })();
 
   </script>
