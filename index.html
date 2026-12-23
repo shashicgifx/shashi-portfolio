@@ -1781,6 +1781,14 @@
       border-radius: 26px;
     }
 
+    .direct-media-frame.is-portrait {
+      border-radius: 34px;
+      max-height: 480px;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
     .direct-media-frame:hover {
       transform: translateY(-6px) scale(1.02);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14), 0 0 0 3px var(--yellow);
@@ -1811,7 +1819,8 @@
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: cover;
+      object-fit: contain;
+      background: #08080B;
       border: none;
     }
 
@@ -2262,6 +2271,206 @@
       }
     }
 
+    /* ==========================================================================
+       GLOW NIGHT MODE THEME
+       ========================================================================== */
+    .night-toggle-btn {
+      background: #111 !important;
+      color: #FFE500 !important;
+      border-color: #111 !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+    }
+
+    body.night-glow-mode {
+      --bg: #08080C;
+      --bg-card: #12121A;
+      --text: #F4F4F7;
+      --text-muted: #A1A1B0;
+      --text-light: #717182;
+      --border: rgba(255, 255, 255, 0.12);
+      background-color: #08080C;
+      color: #F4F4F7;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 50% 18%, rgba(255, 229, 0, 0.11), transparent 70%),
+        radial-gradient(circle at 1px 1px, rgba(255, 229, 0, 0.09) 1px, transparent 0);
+      background-size: 100% 100%, 24px 24px;
+    }
+
+    body.night-glow-mode .night-toggle-btn {
+      background: #FFE500 !important;
+      color: #111 !important;
+      border-color: #FFE500 !important;
+      box-shadow: 0 0 18px rgba(255, 229, 0, 0.55);
+    }
+
+    body.night-glow-mode .custom-cursor {
+      background: #FFE500;
+      box-shadow: 0 0 14px rgba(255, 229, 0, 0.7);
+    }
+
+    body.night-glow-mode .nav-sketch-logo {
+      background: #14141C;
+      color: #FFF;
+      border-color: rgba(255, 229, 0, 0.65);
+      box-shadow: 3px 3px 0 #FFE500, 0 0 18px rgba(255, 229, 0, 0.2);
+    }
+
+    body.night-glow-mode .nav-sketch-pill {
+      background: #14141C;
+      color: #F4F4F7;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    body.night-glow-mode .nav-sketch-pill::before,
+    body.night-glow-mode .cat-filter-pill::before {
+      background: #FFE500;
+    }
+
+    body.night-glow-mode .nav-sketch-pill:hover,
+    body.night-glow-mode .cat-filter-pill:not(.active):hover {
+      color: #111 !important;
+      border-color: #FFE500;
+      box-shadow: 0 0 18px rgba(255, 229, 0, 0.45);
+    }
+
+    body.night-glow-mode .hero-bg-word1,
+    body.night-glow-mode .hero-bg-word2 {
+      color: #FFE500;
+      text-shadow: 0 0 28px rgba(255, 229, 0, 0.72), 0 0 75px rgba(255, 229, 0, 0.35);
+    }
+
+    body.night-glow-mode .polaroid-badge {
+      background: #15151E;
+      border: 1.5px solid rgba(255, 229, 0, 0.45);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.8), 0 0 38px rgba(255, 229, 0, 0.22);
+    }
+
+    body.night-glow-mode .polaroid-pass-label,
+    body.night-glow-mode .polaroid-city-label {
+      color: #A1A1B0;
+    }
+
+    body.night-glow-mode .polaroid-barcode-lines span {
+      background: #F4F4F7;
+    }
+
+    body.night-glow-mode .hero-name-heading {
+      color: #FFFFFF;
+      text-shadow: 0 0 30px rgba(255, 229, 0, 0.16);
+    }
+
+    body.night-glow-mode .hero-name-sub {
+      color: #B4B4C2;
+    }
+
+    body.night-glow-mode .about-card-container,
+    body.night-glow-mode .camera-box,
+    body.night-glow-mode .notebook-card,
+    body.night-glow-mode .category-modal-dialog {
+      background: #121219;
+      border-color: rgba(255, 229, 0, 0.22);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 229, 0, 0.06);
+    }
+
+    body.night-glow-mode .about-name-title,
+    body.night-glow-mode .about-subheading,
+    body.night-glow-mode .about-exp-company,
+    body.night-glow-mode .about-edu-title,
+    body.night-glow-mode .works-header h3,
+    body.night-glow-mode .showcase-title,
+    body.night-glow-mode .direct-cat-title,
+    body.night-glow-mode .direct-media-title,
+    body.night-glow-mode .camera-title-wrap h3,
+    body.night-glow-mode .notebook-heading,
+    body.night-glow-mode .category-modal-title,
+    body.night-glow-mode .form-label {
+      color: #FFFFFF;
+    }
+
+    body.night-glow-mode .about-bio-para,
+    body.night-glow-mode .about-exp-desc,
+    body.night-glow-mode .about-location-line,
+    body.night-glow-mode .about-role-tag,
+    body.night-glow-mode .works-header p,
+    body.night-glow-mode .camera-title-wrap p,
+    body.night-glow-mode .notebook-sub,
+    body.night-glow-mode .category-modal-desc {
+      color: #B0B0C0;
+    }
+
+    body.night-glow-mode .about-exp-card,
+    body.night-glow-mode .about-edu-card,
+    body.night-glow-mode .about-honors-card,
+    body.night-glow-mode .about-skill-pill,
+    body.night-glow-mode .tool-pill,
+    body.night-glow-mode .cat-filter-pill,
+    body.night-glow-mode .notebook-social-link {
+      background: #1A1A24;
+      color: #E8E8F0;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    body.night-glow-mode .cat-filter-pill.active {
+      background: #FFE500;
+      color: #111;
+      border-color: #FFE500;
+      box-shadow: 0 0 20px rgba(255, 229, 0, 0.5);
+    }
+
+    body.night-glow-mode .direct-cat-header {
+      border-bottom-color: rgba(255, 229, 0, 0.22);
+    }
+
+    body.night-glow-mode .direct-cat-arrow {
+      color: #FFE500;
+      text-shadow: 0 0 14px rgba(255, 229, 0, 0.65);
+    }
+
+    body.night-glow-mode .direct-cat-count {
+      color: #FFE500;
+      background: rgba(255, 229, 0, 0.12);
+      border-color: rgba(255, 229, 0, 0.35);
+    }
+
+    body.night-glow-mode .direct-media-frame {
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7), 0 0 0 1.5px rgba(255, 229, 0, 0.25);
+    }
+
+    body.night-glow-mode .direct-media-frame:hover {
+      box-shadow: 0 0 34px rgba(255, 229, 0, 0.45), 0 20px 44px rgba(0, 0, 0, 0.85), 0 0 0 2.5px #FFE500;
+    }
+
+    body.night-glow-mode .direct-empty-note {
+      background: #161620;
+      color: #B0B0C0;
+      border-color: rgba(255, 229, 0, 0.28);
+    }
+
+    body.night-glow-mode .form-input,
+    body.night-glow-mode .form-textarea {
+      background: #191924;
+      color: #FFF;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    body.night-glow-mode .form-input:focus,
+    body.night-glow-mode .form-textarea:focus {
+      border-color: #FFE500;
+      box-shadow: 0 0 16px rgba(255, 229, 0, 0.28);
+    }
+
+    body.night-glow-mode .form-submit-btn {
+      background: #FFE500;
+      color: #111;
+      box-shadow: 0 0 22px rgba(255, 229, 0, 0.4);
+    }
+
+    body.night-glow-mode .showcase-arrow,
+    body.night-glow-mode .about-arrow-svg {
+      filter: invert(1) brightness(1.4);
+    }
+
   </style>
   <script src="./categories-data.js"></script>
 </head>
@@ -2285,6 +2494,7 @@
       <li><a href="#works" class="nav-sketch-pill">(works)</a></li>
       <li><a href="#playground" class="nav-sketch-pill">(camera)</a></li>
       <li><a href="#contact" class="nav-sketch-pill">(contact)</a></li>
+      <li><button type="button" class="nav-sketch-pill night-toggle-btn" id="nightGlowToggle" aria-label="Toggle Glow Night Mode">🌙 Glow</button></li>
     </ul>
   </header>
 
@@ -2890,7 +3100,7 @@
         } else {
           const safeUrl = v.url ? encodeURI(v.url) : '';
           const safePoster = encodeURI(v.poster || './assets/video_poster.png');
-          return `<video controls ${autoplay ? 'autoplay' : ''} playsinline preload="metadata" poster="${safePoster}"><source src="${safeUrl}" type="video/mp4" /></video>`;
+          return `<video controls ${autoplay ? 'autoplay' : ''} playsinline preload="metadata" poster="${safePoster}" onloadedmetadata="if(this.videoWidth&&this.videoHeight){var f=this.closest('.direct-media-frame');if(f){f.style.aspectRatio=this.videoWidth+'/'+this.videoHeight;if(this.videoHeight>this.videoWidth){f.classList.add('is-portrait');}}}"><source src="${safeUrl}" type="video/mp4" /></video>`;
         }
       }
 
@@ -2956,7 +3166,7 @@
               return `
                 <div class="direct-media-item" style="transition-delay: ${Math.min(idx * 65, 390)}ms;">
                   <div class="direct-media-frame ${isPhoto ? 'is-photo' : ''}" data-cat-id="${cat.id}" data-video-idx="${idx}" tabindex="0" role="button" aria-label="Play ${v.title || 'Media'}">
-                    <img src="${posterSrc}" alt="${v.title || 'Work preview'}" class="direct-media-poster" loading="lazy" />
+                    <img src="${posterSrc}" alt="${v.title || 'Work preview'}" class="direct-media-poster" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){var f=this.closest('.direct-media-frame');if(f&&!f.classList.contains('is-playing')){f.style.aspectRatio=this.naturalWidth+'/'+this.naturalHeight;if(this.naturalHeight>this.naturalWidth){f.classList.add('is-portrait');}}}" />
                     ${isPhoto ? '' : `
                       <div class="direct-play-overlay">
                         <span class="direct-play-btn">▶ PLAY</span>
@@ -3430,6 +3640,32 @@
       if (filterBarEl) {
         filterBarEl.addEventListener('click', () => {
           setTimeout(() => ScrollTrigger.refresh(), 120);
+        });
+      }
+    })();
+
+    /* ==========================================================================
+       GLOW NIGHT MODE TOGGLE (WITH LOCALSTORAGE PERSISTENCE)
+       ========================================================================== */
+    (function initNightGlowMode() {
+      const toggleBtn = document.getElementById('nightGlowToggle');
+      const applyTheme = (isNight) => {
+        document.body.classList.toggle('night-glow-mode', isNight);
+        if (toggleBtn) {
+          toggleBtn.textContent = isNight ? '☀️ Light' : '🌙 Glow';
+        }
+      };
+
+      try {
+        const saved = localStorage.getItem('shashi_night_glow');
+        if (saved === 'true') applyTheme(true);
+      } catch (e) {}
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const next = !document.body.classList.contains('night-glow-mode');
+          applyTheme(next);
+          try { localStorage.setItem('shashi_night_glow', String(next)); } catch (e) {}
         });
       }
     })();
