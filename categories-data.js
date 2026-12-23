@@ -2,19 +2,17 @@
  * WORK CATEGORIES & VIDEO SHOWCASE DATA
  * ============================================================================
  * Edit this file anytime to add, update, or remove videos from your categories!
- * 
- * All media is loaded directly from your local folders with full HD quality!
  * ============================================================================
  */
 
 const WORK_CATEGORIES_DATA = [
   {
-    id: "ai-ad-films",
-    title: "AI Ad Films",
-    subtitle: "Commercial & Promotional",
-    description: "High-impact AI commercial advertisements, generative product spots, and viral campaigns.",
-    badge: "11 videos",
-    stickyTag: "commercial ✨",
+    number: "01",
+    id: "ai-films",
+    title: "AI Films",
+    subtitle: "AI-generated films and storytelling",
+    description: "AI-generated films and storytelling",
+    stickyTag: "ai cinema ✨",
     thumbnail: "./assets/cat_ai_ad_films.svg",
     tools: ["Runway Gen-3", "Higgsfield", "Premiere Pro", "Claude AI"],
     videos: [
@@ -87,63 +85,11 @@ const WORK_CATEGORIES_DATA = [
     ]
   },
   {
-    id: "brand-films",
-    title: "Brand Films",
-    subtitle: "Narrative & Identity",
-    description: "Cinematic brand storytelling, corporate identity films, and creative vision showcases.",
-    badge: "3 videos",
-    stickyTag: "cinematic 🎬",
-    thumbnail: "./assets/cat_brand_films.svg",
-    tools: ["After Effects", "Color Grading", "Sound Design", "Premiere Pro"],
-    videos: [
-      {
-        title: "Our India - Cinematic Heritage Film",
-        description: "Epic cultural storytelling celebrating Indian heritage, architecture, and spirit.",
-        url: "./videos/brand-films/OUR INDIA .mp4",
-        poster: "./assets/thumbnails/thumb_our_india.jpg"
-      },
-      {
-        title: "Gody Bab Cinematic Brand Story",
-        description: "Narrative brand identity film highlighting vision, lifestyle, and craftsmanship.",
-        url: "./videos/brand-films/GODY BAB_fi.mp4",
-        poster: "./assets/thumbnails/thumb_gody_bab.jpg"
-      },
-      {
-        title: "Brand Vision & Identity",
-        description: "Atmospheric brand showcase with polished cinematography and color grading.",
-        url: "./videos/brand-films/for yttt.mp4",
-        poster: "./assets/thumbnails/thumb_for_yttt.jpg"
-      }
-    ]
-  },
-  {
-    id: "motion-graphics",
-    title: "Motion Graphics",
-    subtitle: "Kinetic & Visual Effects",
-    description: "Dynamic kinetic typography, broadcast package motion graphics, and logo animations.",
-    badge: "0 videos",
-    stickyTag: "kinetic ⚡",
-    thumbnail: "./assets/cat_motion_graphics.svg",
-    tools: ["After Effects", "Illustrator", "Cinema 4D", "Lottie"],
-    videos: []
-  },
-  {
-    id: "animation",
-    title: "Animation",
-    subtitle: "2D/3D & Character",
-    description: "Character animation, stylistic visual storytelling, and 2D/3D composite sequences.",
-    badge: "0 videos",
-    stickyTag: "creative 🎨",
-    thumbnail: "./assets/cat_animation.svg",
-    tools: ["Nuke", "Fusion", "After Effects", "Photoshop"],
-    videos: []
-  },
-  {
+    number: "02",
     id: "video-editing",
     title: "Video Editing",
-    subtitle: "Pacing & Post-Production",
-    description: "Rhythm-driven montage cutting, sound design synchronization, and color grading.",
-    badge: "2 videos",
+    subtitle: "Commercials, reels and cinematic edits",
+    description: "Commercials, reels and cinematic edits",
     stickyTag: "post-prod ✂️",
     thumbnail: "./assets/cat_video_editing.svg",
     tools: ["Premiere Pro", "Filmora", "Audio Sync", "Color Match"],
@@ -163,40 +109,48 @@ const WORK_CATEGORIES_DATA = [
     ]
   },
   {
-    id: "photography",
-    title: "Photography",
-    subtitle: "Visuals & Prompts",
-    description: "Framed lens captures, editorial portraiture, and neural image synthesis direction.",
-    badge: "4 photos",
-    stickyTag: "lens 📷",
+    number: "03",
+    id: "motion-graphics",
+    title: "Motion Graphics",
+    subtitle: "Typography, animations and explainers",
+    description: "Typography, animations and explainers",
+    stickyTag: "kinetic ⚡",
+    thumbnail: "./assets/cat_motion_graphics.svg",
+    tools: ["After Effects", "Illustrator", "Cinema 4D", "Lottie"],
+    videos: []
+  },
+  {
+    number: "04",
+    id: "vfx-compositing",
+    title: "VFX & Compositing",
+    subtitle: "Visual effects and compositing",
+    description: "Visual effects and compositing",
+    stickyTag: "vfx 💥",
+    thumbnail: "./assets/cat_animation.svg",
+    tools: ["Nuke", "Fusion", "After Effects", "Photoshop"],
+    videos: []
+  },
+  {
+    number: "05",
+    id: "product-films",
+    title: "Product Films",
+    subtitle: "Product advertisements",
+    description: "Product advertisements",
+    stickyTag: "commercial 🎬",
+    thumbnail: "./assets/cat_brand_films.svg",
+    tools: ["Premiere Pro", "After Effects", "Color Grading", "Sound Design"],
+    videos: []
+  },
+  {
+    number: "06",
+    id: "experiments",
+    title: "Experiments",
+    subtitle: "Creative experiments and personal work",
+    description: "Creative experiments and personal work",
+    stickyTag: "lab 🧪",
     thumbnail: "./assets/cat_photography.svg",
-    tools: ["Photoshop", "Lightroom", "OpenArt", "Midjourney"],
-    videos: [
-      {
-        title: "Editorial Portrait I",
-        description: "Cinematic framed lens capture with natural atmospheric lighting.",
-        url: "./videos/photography/IMG_20250419_193109.jpg",
-        poster: "./videos/photography/IMG_20250419_193109.jpg"
-      },
-      {
-        title: "Editorial Portrait II",
-        description: "Character study portrait with artistic depth of field.",
-        url: "./videos/photography/IMG_20250419_193300.jpg",
-        poster: "./videos/photography/IMG_20250419_193300.jpg"
-      },
-      {
-        title: "Editorial Portrait III",
-        description: "Moody environmental portrait highlighting tone and texture.",
-        url: "./videos/photography/IMG_20250419_193407.jpg",
-        poster: "./videos/photography/IMG_20250419_193407.jpg"
-      },
-      {
-        title: "Editorial Portrait IV",
-        description: "Intimate close-up framing with expressive contrast.",
-        url: "./videos/photography/IMG_20250419_193558.jpg",
-        poster: "./videos/photography/IMG_20250419_193558.jpg"
-      }
-    ]
+    tools: ["Google Flow", "Runway ML", "OpenArt", "Claude AI"],
+    videos: []
   }
 ];
 

@@ -2905,7 +2905,7 @@
             const btn = document.createElement('button');
             btn.className = 'cat-filter-pill';
             btn.setAttribute('data-filter', cat.id);
-            btn.textContent = cat.title;
+            btn.textContent = cat.number ? `${cat.number} · ${cat.title}` : cat.title;
             filterBar.appendChild(btn);
           });
 
@@ -2976,11 +2976,15 @@
 
           block.innerHTML = `
             <div class="direct-cat-header">
-              <div class="direct-cat-title-group">
-                <h4 class="direct-cat-title">${cat.title}</h4>
-                <span class="direct-cat-arrow">→</span>
-                ${cat.stickyTag ? `<span class="direct-cat-sticky">${cat.stickyTag}</span>` : ''}
-                <span class="direct-cat-count">${count} ${unit}</span>
+              <div>
+                <div class="direct-cat-title-group">
+                  ${cat.number ? `<span style="font-family:var(--font-mono);font-size:13px;font-weight:700;color:#111;background:#FFE500;padding:3px 9px;border-radius:6px;border:1.5px solid #111;">${cat.number}</span>` : ''}
+                  <h4 class="direct-cat-title">${cat.title}</h4>
+                  <span class="direct-cat-arrow">→</span>
+                  ${cat.stickyTag ? `<span class="direct-cat-sticky">${cat.stickyTag}</span>` : ''}
+                  <span class="direct-cat-count">${count} ${unit}</span>
+                </div>
+                ${cat.description ? `<p style="font-family:var(--font-patrick);font-size:18px;color:var(--text-muted);margin:6px 0 0;">${cat.description}</p>` : ''}
               </div>
               <div class="direct-cat-meta-right">
                 ${toolsHtml}
