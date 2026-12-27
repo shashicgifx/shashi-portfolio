@@ -1967,28 +1967,28 @@
         padding-top: 115px !important;
       }
       .lanyard-anchor {
-        top: -215px !important;
+        top: -260px !important;
       }
       .strap-canvas {
-        height: 245px !important;
+        height: 290px !important;
       }
       .hero-bg-text-wrap {
-        top: 28px !important;
+        top: 18px !important;
         height: 380px !important;
       }
       .hero-bg-word1 {
-        top: 12px !important;
+        top: 6px !important;
         left: 50% !important;
-        transform: translateX(-165px) rotate(-3.5deg) !important;
-        font-size: clamp(52px, 14.5vw, 64px) !important;
-        line-height: 0.88 !important;
+        transform: translateX(-54%) rotate(-3deg) !important;
+        font-size: clamp(64px, 19vw, 84px) !important;
+        line-height: 0.86 !important;
       }
       .hero-bg-word2 {
-        top: 76px !important;
+        top: 72px !important;
         left: 50% !important;
-        transform: translateX(-24px) rotate(2.5deg) !important;
-        font-size: clamp(54px, 14.5vw, 66px) !important;
-        line-height: 0.88 !important;
+        transform: translateX(-44%) rotate(2.2deg) !important;
+        font-size: clamp(70px, 21vw, 92px) !important;
+        line-height: 0.86 !important;
         margin-top: 0 !important;
       }
       .about-me-section {
@@ -3282,28 +3282,34 @@
         lastPointerX = null;
       });
 
-      // Grab & Toss physics
+      // Grab & Toss physics (pinned at ceiling, rotates naturally as a real pendulum)
+      let dragOriginX = 0, dragOriginY = 0;
+      let targetSwingDeg = 0;
+
       const startDrag = (clientX, clientY) => {
         isDragging = true;
-        dragStartX = clientX - pullX;
-        dragStartY = clientY - pullY;
+        dragOriginX = clientX;
+        dragOriginY = clientY;
         anchor.style.cursor = 'grabbing';
       };
 
       const moveDrag = (clientX, clientY) => {
         if (!isDragging) return;
-        const dx = clientX - dragStartX;
-        const dy = clientY - dragStartY;
-        // Elastic resistance when pulling away from ceiling strap
-        targetDragX = Math.max(-180, Math.min(180, dx * 0.72));
-        targetDragY = Math.max(-45, Math.min(110, dy * 0.55));
+        const dx = clientX - dragOriginX;
+        const dy = clientY - dragOriginY;
+        const maxSwing = window.innerWidth <= 680 ? 15 : 24;
+        // Convert horizontal pull into realistic pendulum angle around fixed ceiling pin
+        const rawDeg = -Math.atan2(dx, 320) * (180 / Math.PI);
+        targetSwingDeg = Math.max(-maxSwing, Math.min(maxSwing, rawDeg));
+        // Slight vertical elastic stretch only (keeps top of ribbon hidden behind navbar)
+        targetDragY = Math.max(-12, Math.min(32, dy * 0.22));
       };
 
       const endDrag = () => {
         if (!isDragging) return;
         isDragging = false;
         anchor.style.cursor = 'grab';
-        targetDragX = 0;
+        targetSwingDeg = 0;
         targetDragY = 0;
       };
 
@@ -3333,17 +3339,17 @@
         const dt = Math.min((now - lastTime) / 1000, 0.033);
         lastTime = now;
 
-        // Target angles from cursor or drag
+        // Target angles from cursor or drag (ceiling stays pinned at center!)
         const targetStrap = isDragging
-          ? -targetDragX * 0.14
+          ? targetSwingDeg
           : (cursorActive ? -cursorNormX * 4.2 : 0);
 
         const targetCardOffset = isDragging
-          ? -targetDragX * 0.11
+          ? targetSwingDeg * 0.35
           : (cursorActive ? -cursorNormX * 5.8 : 0);
 
-        const targetTiltX = isDragging ? -10 : (cursorActive ? -cursorNormY * 14 : 0);
-        const targetTiltY = isDragging ? targetDragX * 0.12 : (cursorActive ? cursorNormX * 18 : 0);
+        const targetTiltX = isDragging ? -8 : (cursorActive ? -cursorNormY * 14 : 0);
+        const targetTiltY = isDragging ? -targetSwingDeg * 0.75 : (cursorActive ? cursorNormX * 18 : 0);
 
         // 1. Primary pendulum (strap from ceiling): gravity + damping
         const strapStiffness = 38;
@@ -3376,8 +3382,8 @@
         pullYVel += ((targetDragY - pullY) * pullStiffness - pullYVel * pullDamping) * dt;
         pullY += pullYVel * dt;
 
-        // Apply transforms
-        anchor.style.transform = `translate3d(calc(-50% + ${pullX.toFixed(2)}px), ${pullY.toFixed(2)}px, 0px)`;
+        // Apply transforms (top of strap stays pinned at -50% center!)
+        anchor.style.transform = `translate3d(-50%, ${pullY.toFixed(2)}px, 0px)`;
         strapLink.style.transform = `rotate(${strapAngle.toFixed(3)}deg)`;
         cardLink.style.transform = `perspective(950px) rotateZ(${cardAngle.toFixed(3)}deg) rotateX(${tiltX.toFixed(3)}deg) rotateY(${tiltY.toFixed(3)}deg)`;
 
