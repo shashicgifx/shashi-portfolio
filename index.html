@@ -258,7 +258,10 @@
       overflow: visible;
       will-change: transform;
       pointer-events: auto;
-      cursor: default;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
     }
 
     .lanyard-anchor:active {
@@ -2946,14 +2949,193 @@
       cursor.style.top = e.clientY + 'px';
     });
 
-    /* Card is kept steady and static without animation as requested */
-    (function initStaticCard() {
+    /* Realistic Coupled Double-Pendulum + 3D Cursor & Drag Physics */
+    (function initLanyardPhysics() {
       const anchor = document.getElementById('lanyardAnchor');
       const strapLink = document.getElementById('strapLink');
       const cardLink = document.getElementById('cardLink');
-      if (anchor) anchor.style.transform = 'translate3d(-50%, 0px, 0px)';
-      if (strapLink) strapLink.style.transform = 'none';
-      if (cardLink) cardLink.style.transform = 'none';
+      const badge = document.querySelector('.polaroid-badge');
+      const hero = document.getElementById('hero');
+      if (!anchor || !strapLink || !cardLink || !badge) return;
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        anchor.style.transform = 'translate3d(-50%, 0px, 0px)';
+        return;
+      }
+
+      // Coupled spring-pendulum state
+      let strapAngle = 0, strapVel = 0;   // Primary pendulum (ceiling -> clasp)
+      let cardAngle = 0, cardVel = 0;     // Secondary pendulum (clasp -> card)
+      let tiltX = 0, tiltXVel = 0;        // 3D pitch (mouse Y)
+      let tiltY = 0, tiltYVel = 0;        // 3D yaw (mouse X)
+      let pullX = 0, pullXVel = 0;        // Elastic drag X offset
+      let pullY = 0, pullYVel = 0;        // Elastic drag Y offset
+
+      // Cursor tracking targets
+      let cursorNormX = 0, cursorNormY = 0;
+      let cursorVelX = 0;
+      let lastPointerX = null;
+      let cursorActive = false;
+
+      // Drag state
+      let isDragging = false;
+      let dragStartX = 0, dragStartY = 0;
+      let targetDragX = 0, targetDragY = 0;
+
+      // Subtle initial entrance swing
+      strapVel = -14;
+      cardVel = 22;
+
+      window.addEventListener('mousemove', (e) => {
+        if (isDragging) return;
+        const rect = badge.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        // Only react strongly when near/inside hero
+        const heroRect = hero ? hero.getBoundingClientRect() : null;
+        if (heroRect && e.clientY <= heroRect.bottom + 120) {
+          cursorActive = true;
+          const dx = (e.clientX - cx) / Math.max(window.innerWidth * 0.45, 300);
+          const dy = (e.clientY - cy) / Math.max(window.innerHeight * 0.45, 280);
+          cursorNormX = Math.max(-1.2, Math.min(1.2, dx));
+          cursorNormY = Math.max(-1.2, Math.min(1.2, dy));
+
+          if (lastPointerX !== null) {
+            const vx = Math.max(-45, Math.min(45, e.clientX - lastPointerX));
+            cursorVelX = vx;
+            // Passing cursor gives subtle air-impulse torque to the hanging card
+            cardVel += vx * 0.14;
+            strapVel += vx * 0.04;
+          }
+          lastPointerX = e.clientX;
+        } else {
+          cursorActive = false;
+          cursorNormX = 0;
+          cursorNormY = 0;
+          lastPointerX = null;
+        }
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', () => {
+        cursorActive = false;
+        cursorNormX = 0;
+        cursorNormY = 0;
+        lastPointerX = null;
+      });
+
+      // Grab & Toss physics
+      const startDrag = (clientX, clientY) => {
+        isDragging = true;
+        dragStartX = clientX - pullX;
+        dragStartY = clientY - pullY;
+        anchor.style.cursor = 'grabbing';
+      };
+
+      const moveDrag = (clientX, clientY) => {
+        if (!isDragging) return;
+        const dx = clientX - dragStartX;
+        const dy = clientY - dragStartY;
+        // Elastic resistance when pulling away from ceiling strap
+        targetDragX = Math.max(-180, Math.min(180, dx * 0.72));
+        targetDragY = Math.max(-45, Math.min(110, dy * 0.55));
+      };
+
+      const endDrag = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        anchor.style.cursor = 'grab';
+        targetDragX = 0;
+        targetDragY = 0;
+      };
+
+      anchor.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        startDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('mouseup', endDrag);
+
+      anchor.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (isDragging && e.touches.length === 1) {
+          moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', endDrag);
+
+      let lastTime = performance.now();
+
+      function stepPhysics(now) {
+        // Clamp dt so tab-switching never explodes the spring simulation
+        const dt = Math.min((now - lastTime) / 1000, 0.033);
+        lastTime = now;
+
+        // Target angles from cursor or drag
+        const targetStrap = isDragging
+          ? -targetDragX * 0.14
+          : (cursorActive ? -cursorNormX * 4.2 : 0);
+
+        const targetCardOffset = isDragging
+          ? -targetDragX * 0.11
+          : (cursorActive ? -cursorNormX * 5.8 : 0);
+
+        const targetTiltX = isDragging ? -10 : (cursorActive ? -cursorNormY * 14 : 0);
+        const targetTiltY = isDragging ? targetDragX * 0.12 : (cursorActive ? cursorNormX * 18 : 0);
+
+        // 1. Primary pendulum (strap from ceiling): gravity + damping
+        const strapStiffness = 38;
+        const strapDamping = 4.2;
+        const strapForce = (targetStrap - strapAngle) * strapStiffness - strapVel * strapDamping;
+        strapVel += strapForce * dt;
+        strapAngle += strapVel * dt;
+
+        // 2. Secondary coupled pendulum (card hanging on clasp): reacts to strap acceleration!
+        const cardStiffness = 52;
+        const cardDamping = 3.8;
+        const couplingTorque = -strapForce * 0.38;
+        const cardForce = (targetCardOffset - cardAngle) * cardStiffness - cardVel * cardDamping + couplingTorque;
+        cardVel += cardForce * dt;
+        cardAngle += cardVel * dt;
+
+        // 3. 3D perspective tilt springs
+        const tiltStiffness = 95;
+        const tiltDamping = 11;
+        tiltXVel += ((targetTiltX - tiltX) * tiltStiffness - tiltXVel * tiltDamping) * dt;
+        tiltX += tiltXVel * dt;
+        tiltYVel += ((targetTiltY - tiltY) * tiltStiffness - tiltYVel * tiltDamping) * dt;
+        tiltY += tiltYVel * dt;
+
+        // 4. Elastic XY pull spring
+        const pullStiffness = isDragging ? 220 : 85;
+        const pullDamping = isDragging ? 18 : 6.5;
+        pullXVel += ((targetDragX - pullX) * pullStiffness - pullXVel * pullDamping) * dt;
+        pullX += pullXVel * dt;
+        pullYVel += ((targetDragY - pullY) * pullStiffness - pullYVel * pullDamping) * dt;
+        pullY += pullYVel * dt;
+
+        // Apply transforms
+        anchor.style.transform = `translate3d(calc(-50% + ${pullX.toFixed(2)}px), ${pullY.toFixed(2)}px, 0px)`;
+        strapLink.style.transform = `rotate(${strapAngle.toFixed(3)}deg)`;
+        cardLink.style.transform = `perspective(950px) rotateZ(${cardAngle.toFixed(3)}deg) rotateX(${tiltX.toFixed(3)}deg) rotateY(${tiltY.toFixed(3)}deg)`;
+
+        // Subtle dynamic shadow opposite to 3D tilt
+        const shadowX = (-tiltY * 0.9).toFixed(1);
+        const shadowY = (24 + tiltX * 0.6).toFixed(1);
+        if (document.body.classList.contains('night-glow-mode')) {
+          badge.style.boxShadow = `${shadowX}px ${shadowY}px 60px rgba(0, 0, 0, 0.8), 0 0 38px rgba(255, 229, 0, 0.24)`;
+        } else {
+          badge.style.boxShadow = `${shadowX}px ${shadowY}px 55px rgba(0, 0, 0, 0.17), 0 8px 20px rgba(0, 0, 0, 0.06)`;
+        }
+
+        requestAnimationFrame(stepPhysics);
+      }
+
+      requestAnimationFrame(stepPhysics);
     })();
 
     /* Showreel Video Controls */
