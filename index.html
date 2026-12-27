@@ -2474,6 +2474,163 @@
       filter: invert(1) brightness(1.4);
     }
 
+    /* ==========================================================================
+       PORTFOLIO-THEMED CV PREVIEW & DOWNLOAD MODAL
+       ========================================================================== */
+    .cv-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 14, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cv-modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cv-modal-sheet {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 2px solid #111;
+      border-radius: 16px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35), 6px 6px 0 var(--yellow);
+      padding: 32px 36px;
+      position: relative;
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cv-modal-backdrop.is-open .cv-modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .cv-modal-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1.5px dashed rgba(0, 0, 0, 0.16);
+    }
+
+    .cv-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cv-action-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #111;
+      background: var(--yellow);
+      color: #111;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 2px 2px 0 #111;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .cv-action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 3px 3px 0 #111;
+    }
+
+    .cv-close-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #111;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .cv-sheet-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      margin-top: 22px;
+    }
+
+    .cv-section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cv-block-card {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.02);
+      margin-bottom: 12px;
+    }
+
+    body.night-glow-mode .cv-modal-sheet {
+      background: #12121A;
+      color: #F4F4F7;
+      border-color: rgba(255, 229, 0, 0.55);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 229, 0, 0.22);
+    }
+
+    body.night-glow-mode .cv-modal-topbar {
+      border-bottom-color: rgba(255, 229, 0, 0.22);
+    }
+
+    body.night-glow-mode .cv-close-btn {
+      color: #F4F4F7;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    body.night-glow-mode .cv-block-card {
+      background: #181824;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    @media (max-width: 680px) {
+      .cv-modal-sheet { padding: 22px 18px; }
+      .cv-sheet-grid { grid-template-columns: 1fr; gap: 18px; }
+    }
+
+    @media print {
+      body > *:not(#cvModal) { display: none !important; }
+      #cvModal { position: static !important; background: #FFF !important; padding: 0 !important; opacity: 1 !important; }
+      .cv-modal-sheet { max-height: none !important; box-shadow: none !important; border: none !important; }
+      .cv-modal-actions { display: none !important; }
+    }
+
   </style>
   <script src="./categories-data.js"></script>
 </head>
@@ -2495,8 +2652,8 @@
       <li><a href="#about-me" class="nav-sketch-pill">(about)</a></li>
       <li><a href="#showcase" class="nav-sketch-pill">(showreel)</a></li>
       <li><a href="#works" class="nav-sketch-pill">(works)</a></li>
-      <li><a href="#playground" class="nav-sketch-pill">(camera)</a></li>
       <li><a href="#contact" class="nav-sketch-pill">(contact)</a></li>
+      <li><button type="button" class="nav-sketch-pill" id="openCvBtn">(cv)</button></li>
       <li><button type="button" class="nav-sketch-pill night-toggle-btn" id="nightGlowToggle" aria-label="Toggle Glow Night Mode">🌙 Glow</button></li>
     </ul>
   </header>
@@ -2926,6 +3083,88 @@
       <!-- Modal Gallery Body -->
       <div class="category-modal-body" id="modalCategoryBody">
         <!-- Rendered dynamically from categories-data.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       PORTFOLIO-THEMED CV PREVIEW & DOWNLOAD MODAL
+       ========================================================================== -->
+  <div class="cv-modal-backdrop" id="cvModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shashi Singh CV Preview">
+    <div class="cv-modal-sheet" data-lenis-prevent>
+      <div class="cv-modal-topbar">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:0.06em;">CURRICULUM VITAE · 2026</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;">
+            <h2 style="font-family:var(--font-marker);font-size:30px;line-height:1.1;margin:0;">SHASHI SINGH</h2>
+            <span class="about-tape-tag" style="font-size:14px;padding:2px 10px;">AI Video Editor ✨</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);margin-top:6px;">
+            📍 Bengaluru, India · AI-Driven Video Editor · Motion Graphics · VFX
+          </div>
+        </div>
+        <div class="cv-modal-actions">
+          <button type="button" class="cv-action-btn" id="cvPrintDownloadBtn">⬇ Save / Download PDF</button>
+          <button type="button" class="cv-close-btn" id="closeCvBtn">✕ Close</button>
+        </div>
+      </div>
+
+      <p style="font-size:14.5px;line-height:1.65;color:var(--text-muted);">
+        AI-Driven Video Editor &amp; Motion Graphics Artist passionate about creating engaging visuals and visual stories for film, digital media and advertising. Skilled in After Effects and Premiere Pro, combining creativity with AI generation tools to enhance storytelling and accelerate production workflows.
+      </p>
+
+      <div class="cv-sheet-grid">
+        <div>
+          <div class="cv-section-label">💼 Experience</div>
+          <div class="cv-block-card">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:14px;">BioTecNika Info Labs Pvt. Ltd.</strong>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">Aug 2025 – Present</span>
+            </div>
+            <div style="font-size:12.5px;font-weight:600;margin:3px 0 6px;">Video Editor &amp; Motion Graphics Designer · Bengaluru</div>
+            <p style="font-size:12.5px;line-height:1.55;color:var(--text-muted);margin:0;">
+              Edit raw footage into engaging videos for clients and social media using Premiere Pro &amp; After Effects, integrating Claude, Runway, Higgsfield, and Google Flow for faster creative turnaround.
+            </p>
+          </div>
+          <div class="cv-block-card">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:14px;">Real Graphics / Tata Advanced Systems</strong>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">Nov 2024 – Mar 2025</span>
+            </div>
+            <div style="font-size:12.5px;font-weight:600;margin:3px 0 6px;">Video Editor &amp; Motion Graphics Designer</div>
+            <p style="font-size:12.5px;line-height:1.55;color:var(--text-muted);margin:0;">
+              Created motion graphics and edited videos in Adobe After Effects and Premiere Pro for Tata Advanced Systems with polished sequencing, transitions, and sound design.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="cv-section-label">⚡ Skills &amp; AI Stack</div>
+          <div class="cv-block-card" style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="about-skill-pill">Premiere Pro</span>
+            <span class="about-skill-pill">After Effects</span>
+            <span class="about-skill-pill">Photoshop</span>
+            <span class="about-skill-pill">Nuke</span>
+            <span class="about-skill-pill">Fusion</span>
+            <span class="about-skill-pill">Runway ML</span>
+            <span class="about-skill-pill">Higgsfield</span>
+            <span class="about-skill-pill">Google Flow</span>
+            <span class="about-skill-pill">Claude AI</span>
+            <span class="about-skill-pill">Motion Graphics</span>
+            <span class="about-skill-pill">VFX</span>
+            <span class="about-skill-pill">Sound Design</span>
+          </div>
+
+          <div class="cv-section-label">🎓 Education &amp; Recognition</div>
+          <div class="cv-block-card" style="font-size:12.5px;line-height:1.6;">
+            <div><strong>BCA (2022–2025)</strong> · Veer Kunwar Singh University</div>
+            <div><strong>Diploma in Animation &amp; VFX (2022–2024)</strong> · Arena Animation</div>
+            <div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">
+              🏆 <strong>ASIFA India 2024</strong> · International Animation &amp; VFX<br/>
+              🏆 <strong>Arena Creative Mind 2024</strong> · National VFX Competitor
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -3861,6 +4100,41 @@
           applyTheme(next);
           try { localStorage.setItem('shashi_night_glow', String(next)); } catch (e) {}
         });
+      }
+    })();
+
+    /* ==========================================================================
+       PORTFOLIO-THEMED CV MODAL LOGIC
+       ========================================================================== */
+    (function initCvModal() {
+      const openBtn = document.getElementById('openCvBtn');
+      const closeBtn = document.getElementById('closeCvBtn');
+      const cvModal = document.getElementById('cvModal');
+      const printBtn = document.getElementById('cvPrintDownloadBtn');
+      if (!cvModal) return;
+
+      const openCv = () => {
+        cvModal.classList.add('is-open');
+        cvModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeCv = () => {
+        cvModal.classList.remove('is-open');
+        cvModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
+      if (openBtn) openBtn.addEventListener('click', openCv);
+      if (closeBtn) closeBtn.addEventListener('click', closeCv);
+      cvModal.addEventListener('click', (e) => {
+        if (e.target === cvModal) closeCv();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && cvModal.classList.contains('is-open')) closeCv();
+      });
+      if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
       }
     })();
 
