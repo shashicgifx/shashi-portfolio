@@ -14,6 +14,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <style>
     /* ==========================================================================
@@ -3095,112 +3096,27 @@
   </div>
 
   <!-- ==========================================================================
-       PORTFOLIO-THEMED CV PREVIEW & DOWNLOAD MODAL
+       PORTFOLIO-THEMED CV PREVIEW & DOWNLOAD MODAL (EXACT ORIGINAL PDF)
        ========================================================================== -->
   <div class="cv-modal-backdrop" id="cvModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shashi Singh CV Preview">
     <div class="cv-modal-sheet" data-lenis-prevent>
-      <div class="cv-modal-topbar">
+      <div class="cv-modal-topbar" style="margin-bottom:16px;padding-bottom:14px;">
         <div>
-          <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:0.06em;">AI DRIVEN VIDEO EDITOR &amp; MOTION GRAPHICS - ARTIST</div>
+          <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:0.06em;">CURRICULUM VITAE · ORIGINAL RESUME</div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;">
-            <h2 style="font-family:var(--font-marker);font-size:32px;line-height:1.1;margin:0;">SHASHI SINGH</h2>
-            <span class="about-tape-tag" style="font-size:14px;padding:2px 10px;">CV · 2026 ✨</span>
-          </div>
-          <div style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 16px;">
-            <a href="mailto:shashicgifx@gmail.com" style="color:inherit;text-decoration:none;">✉️ shashicgifx@gmail.com</a>
-            <a href="tel:+918651635459" style="color:inherit;text-decoration:none;">📞 +91 8651635459</a>
-            <span>📍 BTM 1st Stage, 560068, Bengaluru, India</span>
-            <a href="#showcase" id="cvShowreelJump" style="color:inherit;font-weight:700;text-decoration:underline;">🎬 Watch Showreel ↗</a>
+            <h2 style="font-family:var(--font-marker);font-size:28px;line-height:1.1;margin:0;">SHASHI SINGH</h2>
+            <span class="about-tape-tag" style="font-size:14px;padding:2px 10px;">Resume ✨</span>
           </div>
         </div>
         <div class="cv-modal-actions">
           <a href="./assets/Shashi_Singh_CV.pdf" download="Shashi_Singh_CV.pdf" class="cv-action-btn">⬇ Download CV (PDF)</a>
-          <button type="button" class="cv-close-btn" id="cvPrintDownloadBtn" title="Print or Save Styled View">🖨 Print</button>
+          <a href="./assets/Shashi_Singh_CV.pdf" target="_blank" rel="noopener" class="cv-close-btn" style="text-decoration:none;">↗ Open PDF</a>
           <button type="button" class="cv-close-btn" id="closeCvBtn">✕ Close</button>
         </div>
       </div>
 
-      <div class="cv-section-label">📝 Summary</div>
-      <p style="font-size:14px;line-height:1.65;color:var(--text-muted);margin-bottom:6px;">
-        AI-Driven Video Editor &amp; Motion Graphics Artist passionate about creating engaging visuals and visual stories for film, digital media and advertising. Skilled in After Effects and Premiere Pro, I combine creativity with AI tools to enhance storytelling and speed up my workflow. With a strong foundation in motion graphics and visual effects, I turn ideas into impactful, story-driven visual content while continuously learning and growing with every project.
-      </p>
-
-      <div class="cv-sheet-grid">
-        <div>
-          <div class="cv-section-label">💼 Work Experience</div>
-          <div class="cv-block-card">
-            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <strong style="font-size:14px;">BioTecNika Info Labs Pvt Ltd</strong>
-              <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">Aug 2025 – Present</span>
-            </div>
-            <p style="font-size:12.5px;line-height:1.58;color:var(--text-muted);margin:6px 0 0;">
-              Edit videos in Adobe Premiere Pro and After Effects, adding motion graphics, transitions and sound design for polished, platform-ready content. Use Claude and AI generation tools like Runway, Higgsfield and Google Flow to enhance footage and speed up production. This workflow delivers faster turnaround without losing creative quality.
-            </p>
-          </div>
-          <div class="cv-block-card">
-            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <strong style="font-size:14px;">Real graphics</strong>
-              <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">Nov 2024 – Mar 2025</span>
-            </div>
-            <p style="font-size:12.5px;line-height:1.58;color:var(--text-muted);margin:6px 0 0;">
-              Created motion graphics and edited videos in Adobe After Effects and Premiere Pro for Tata Advanced Systems. Handled video cutting, sequencing and transitions to build clean, professional final edits. Enhanced audio quality through cleanup, balancing and sound design for a crisp, polished finish. Delivered high-quality visuals on time while meeting client requirements.
-            </p>
-          </div>
-
-          <div class="cv-section-label" style="margin-top:16px;">🏆 Additional Information</div>
-          <div class="cv-block-card" style="font-size:12.5px;line-height:1.6;color:var(--text-muted);">
-            <div style="margin-bottom:6px;">
-              <strong style="color:var(--text);">Awards / Activities:</strong> ASIFA India 2024 (international animation &amp; VFX event) and Arena Creative Mind 2024 (national-level VFX &amp; animation competition).
-            </div>
-            <div style="margin-bottom:6px;">
-              <strong style="color:var(--text);">Hobbies &amp; Interests:</strong> Playing video games and cricket, enhancing problem-solving, strategic thinking, and team collaboration.
-            </div>
-            <div>
-              <strong style="color:var(--text);">Languages:</strong> Hindi, English
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div class="cv-section-label">🛠️ Main Softwares</div>
-          <div class="cv-block-card" style="display:flex;flex-wrap:wrap;gap:6px;">
-            <span class="about-skill-pill">Premiere Pro</span>
-            <span class="about-skill-pill">After Effects</span>
-            <span class="about-skill-pill">Filmora Wondershare</span>
-            <span class="about-skill-pill">Photoshop</span>
-          </div>
-
-          <div class="cv-section-label">🤖 Artificial Intelligence</div>
-          <div class="cv-block-card" style="display:flex;flex-wrap:wrap;gap:6px;">
-            <span class="about-skill-pill">Higgsfield</span>
-            <span class="about-skill-pill">InVideo</span>
-            <span class="about-skill-pill">Runway</span>
-            <span class="about-skill-pill">Google Flow</span>
-            <span class="about-skill-pill">OpenArt</span>
-          </div>
-
-          <div class="cv-section-label">🎓 Education</div>
-          <div class="cv-block-card" style="font-size:12.5px;line-height:1.58;">
-            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <strong>Bachelor of Computer Applications (BCA)</strong>
-              <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">2022 – 2025</span>
-            </div>
-            <div style="color:var(--text-muted);margin-bottom:6px;">Veer Kunwar Singh University, Ara</div>
-            <ul style="margin:0 0 12px 16px;color:var(--text-muted);">
-              <li>Core subjects: DBMS, computer networks, software engineering, and web development.</li>
-              <li>Engaged in workshops and seminars on latest IT trends.</li>
-            </ul>
-
-            <div style="padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <strong>Diploma in Animation &amp; VFX</strong>
-              <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">2022 – 2024</span>
-            </div>
-            <div style="color:var(--text-muted);margin-bottom:6px;">Arena Animation, Bangalore</div>
-            <ul style="margin:0 0 0 16px;color:var(--text-muted);">
-              <li>Trained in compositing techniques using Adobe After Effects, Nuke, and Fusion for seamless VFX.</li>
-            </ul>
-          </div>
-        </div>
+      <div id="cvPdfViewerWrap" style="width:100%;border-radius:10px;overflow:hidden;border:1.5px solid var(--border);background:#FFF;display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <div id="cvPdfLoading" style="padding:40px 20px;font-family:var(--font-mono);font-size:12px;color:#555;">Loading resume...</div>
       </div>
     </div>
   </div>
@@ -4146,20 +4062,63 @@
     })();
 
     /* ==========================================================================
-       PORTFOLIO-THEMED CV MODAL LOGIC
+       PORTFOLIO-THEMED CV MODAL LOGIC (RENDERS EXACT ORIGINAL PDF AS-IS)
        ========================================================================== */
     (function initCvModal() {
       const openBtn = document.getElementById('openCvBtn');
       const closeBtn = document.getElementById('closeCvBtn');
       const cvModal = document.getElementById('cvModal');
-      const printBtn = document.getElementById('cvPrintDownloadBtn');
-      const showreelJump = document.getElementById('cvShowreelJump');
+      const viewerWrap = document.getElementById('cvPdfViewerWrap');
       if (!cvModal) return;
+
+      let pdfRendered = false;
+
+      async function renderOriginalPdf() {
+        if (pdfRendered || !viewerWrap) return;
+        const pdfUrl = './assets/Shashi_Singh_CV.pdf';
+
+        if (typeof pdfjsLib === 'undefined') {
+          viewerWrap.innerHTML = `<iframe src="${pdfUrl}#toolbar=0&navpanes=0&view=FitH" style="width:100%;height:72vh;border:none;display:block;"></iframe>`;
+          pdfRendered = true;
+          return;
+        }
+
+        try {
+          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+          viewerWrap.innerHTML = '';
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            const page = await pdf.getPage(pageNum);
+            const unscaled = page.getViewport({ scale: 1 });
+            const targetWidth = Math.min(viewerWrap.clientWidth || 740, 760);
+            const scale = (targetWidth / unscaled.width) * dpr;
+            const viewport = page.getViewport({ scale });
+
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            canvas.style.width = '100%';
+            canvas.style.height = 'auto';
+            canvas.style.display = 'block';
+            viewerWrap.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            await page.render({ canvasContext: ctx, viewport }).promise;
+          }
+          pdfRendered = true;
+        } catch (err) {
+          viewerWrap.innerHTML = `<iframe src="${pdfUrl}#toolbar=0&navpanes=0&view=FitH" style="width:100%;height:72vh;border:none;display:block;"></iframe>`;
+          pdfRendered = true;
+        }
+      }
 
       const openCv = () => {
         cvModal.classList.add('is-open');
         cvModal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        renderOriginalPdf();
       };
 
       const closeCv = () => {
@@ -4170,16 +4129,12 @@
 
       if (openBtn) openBtn.addEventListener('click', openCv);
       if (closeBtn) closeBtn.addEventListener('click', closeCv);
-      if (showreelJump) showreelJump.addEventListener('click', closeCv);
       cvModal.addEventListener('click', (e) => {
         if (e.target === cvModal) closeCv();
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && cvModal.classList.contains('is-open')) closeCv();
       });
-      if (printBtn) {
-        printBtn.addEventListener('click', () => window.print());
-      }
     })();
 
   </script>
