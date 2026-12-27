@@ -41,12 +41,6 @@ const WORK_CATEGORIES_DATA = [
         poster: "./assets/thumbnails/thumb_nightcrew.jpg"
       },
       {
-        title: "Ice Cream Delight Commercial",
-        description: "Vibrant and playful confectionery spot with rich macro close-ups.",
-        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/ice.cream.mp4",
-        poster: "./assets/thumbnails/thumb_ice_cream.jpg"
-      },
-      {
         title: "Vaara Brand Commercial",
         description: "Story-driven commercial film featuring atmospheric visuals and styling.",
         url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/Vaara.mp4",
@@ -57,6 +51,12 @@ const WORK_CATEGORIES_DATA = [
         description: "Generative sci-fi trailer sequence with intense atmosphere and VFX pacing.",
         url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/final.alien.mp4.mp4",
         poster: "./assets/thumbnails/thumb_final_alien.jpg"
+      },
+      {
+        title: "Ice Cream Delight Commercial",
+        description: "Vibrant and playful confectionery spot with rich macro close-ups.",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/ice.cream.mp4",
+        poster: "./assets/thumbnails/thumb_ice_cream.jpg"
       },
       {
         title: "Monster Energy Promo",
