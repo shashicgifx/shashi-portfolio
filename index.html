@@ -2992,21 +2992,33 @@
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
 
-        // Only react strongly when near/inside hero
-        const heroRect = hero ? hero.getBoundingClientRect() : null;
-        if (heroRect && e.clientY <= heroRect.bottom + 120) {
+        // Only react when cursor is near or over the ID card (not in far corners)
+        const padX = 140;
+        const padY = 110;
+        const inProximity =
+          e.clientX >= rect.left - padX &&
+          e.clientX <= rect.right + padX &&
+          e.clientY >= rect.top - padY &&
+          e.clientY <= rect.bottom + padY;
+
+        if (inProximity) {
           cursorActive = true;
-          const dx = (e.clientX - cx) / Math.max(window.innerWidth * 0.45, 300);
-          const dy = (e.clientY - cy) / Math.max(window.innerHeight * 0.45, 280);
-          cursorNormX = Math.max(-1.2, Math.min(1.2, dx));
-          cursorNormY = Math.max(-1.2, Math.min(1.2, dy));
+          const halfW = rect.width / 2 + padX;
+          const halfH = rect.height / 2 + padY;
+          const dx = (e.clientX - cx) / halfW;
+          const dy = (e.clientY - cy) / halfH;
+          // Smooth falloff so entering/exiting the proximity zone feels organic
+          const dist = Math.min(1, Math.hypot(dx, dy));
+          const falloff = 1 - Math.pow(dist, 3) * 0.65;
+          cursorNormX = Math.max(-1, Math.min(1, dx)) * falloff;
+          cursorNormY = Math.max(-1, Math.min(1, dy)) * falloff;
 
           if (lastPointerX !== null) {
             const vx = Math.max(-45, Math.min(45, e.clientX - lastPointerX));
             cursorVelX = vx;
             // Passing cursor gives subtle air-impulse torque to the hanging card
-            cardVel += vx * 0.14;
-            strapVel += vx * 0.04;
+            cardVel += vx * 0.14 * falloff;
+            strapVel += vx * 0.04 * falloff;
           }
           lastPointerX = e.clientX;
         } else {
