@@ -86,7 +86,44 @@ const WORK_CATEGORIES_DATA = [
     stickyTag: "vfx 💥",
     thumbnail: "./assets/cat_animation.svg",
     tools: ["Nuke", "Fusion", "After Effects", "Photoshop"],
-    videos: []
+    videos: [
+      {
+        title: "VFX & Compositing Shot 01",
+        description: "Visual effects compositing breakdown and seamless scene integration.",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/vfx-compositing/1.mp4",
+        poster: "./assets/video_poster.png"
+      },
+      {
+        title: "VFX & Compositing Shot 02",
+        description: "Multi-layer compositing, tracking, and atmospheric VFX enhancement.",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/vfx-compositing/2.mp4",
+        poster: "./assets/video_poster.png"
+      },
+      {
+        title: "VFX & Compositing Shot 03",
+        description: "Clean plate, rotoscoping, and dynamic visual effects sequence.",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/vfx-compositing/3.mp4",
+        poster: "./assets/video_poster.png"
+      },
+      {
+        title: "VFX & Compositing Shot 04",
+        description: "CGI integration, color matching, and depth compositing.",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/vfx-compositing/4.mp4",
+        poster: "./assets/video_poster.png"
+      },
+      {
+        title: "VFX & Compositing Shot 05",
+        description: "Complex node-based compositing and lighting polish.",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/vfx-compositing/5.mp4",
+        poster: "./assets/video_poster.png"
+      },
+      {
+        title: "VFX & Compositing Shot 06",
+        description: "High-impact visual effects shot with seamless edge blending.",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/vfx-compositing/6.mp4",
+        poster: "./assets/video_poster.png"
+      }
+    ]
   },
   {
     number: "05",
