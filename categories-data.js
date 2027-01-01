@@ -17,6 +17,88 @@ const WORK_CATEGORIES_DATA = [
     tools: ["Runway Gen-3", "Higgsfield", "Premiere Pro", "Claude AI"],
     videos: [
       {
+        title: "Our India - Cinematic Heritage Film",
+        description: "Epic cultural storytelling celebrating Indian heritage, architecture, and spirit.",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/AiFilms/OUR.INDIA.mp4",
+        poster: "./assets/thumbnails/thumb_our_india.jpg"
+      },
+      {
+        title: "Gody Bab Cinematic Brand Story",
+        description: "Narrative film highlighting vision, lifestyle, and craftsmanship.",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/AiFilms/GODY.BAB_fi.mp4",
+        poster: "./assets/thumbnails/thumb_gody_bab.jpg"
+      },
+      {
+        title: "Christmas AI Short Film",
+        description: "Festive AI-generated storytelling sequence with atmospheric lighting and pacing.",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/AiFilms/christmas.mp4",
+        poster: "./assets/video_poster.png"
+      },
+      {
+        title: "Brand Vision & Identity",
+        description: "Atmospheric AI film showcase with polished cinematography and color grading.",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/AiFilms/for.yttt.mp4",
+        poster: "./assets/thumbnails/thumb_for_yttt.jpg"
+      }
+    ]
+  },
+  {
+    number: "02",
+    id: "video-editing",
+    title: "Video Editing",
+    subtitle: "Commercials, reels and cinematic edits",
+    description: "Commercials, reels and cinematic edits",
+    stickyTag: "post-prod ✂️",
+    thumbnail: "./assets/cat_video_editing.svg",
+    tools: ["Premiere Pro", "Filmora", "Audio Sync", "Color Match"],
+    videos: [
+      {
+        title: "Corporate Brand & Dynamic Motion",
+        description: "Polished corporate edit with seamless graphic transitions and clean pacing.",
+        url: "./videos/video-editing/COMPANY FF.mp4",
+        poster: "./assets/thumbnails/thumb_company_ff.jpg"
+      },
+      {
+        title: "Rhythm Montage & Visual Transitions",
+        description: "High-energy timeline edit showcasing multi-layer pacing and sync sound design.",
+        url: "./videos/video-editing/Comp 1.mp4",
+        poster: "./assets/thumbnails/thumb_comp_1.jpg"
+      }
+    ]
+  },
+  {
+    number: "03",
+    id: "motion-graphics",
+    title: "Motion Graphics",
+    subtitle: "Typography, animations and explainers",
+    description: "Typography, animations and explainers",
+    stickyTag: "kinetic ⚡",
+    thumbnail: "./assets/cat_motion_graphics.svg",
+    tools: ["After Effects", "Illustrator", "Cinema 4D", "Lottie"],
+    videos: []
+  },
+  {
+    number: "04",
+    id: "vfx-compositing",
+    title: "VFX & Compositing",
+    subtitle: "Visual effects and compositing",
+    description: "Visual effects and compositing",
+    stickyTag: "vfx 💥",
+    thumbnail: "./assets/cat_animation.svg",
+    tools: ["Nuke", "Fusion", "After Effects", "Photoshop"],
+    videos: []
+  },
+  {
+    number: "05",
+    id: "product-films",
+    title: "Product Films",
+    subtitle: "Product advertisements",
+    description: "Product advertisements",
+    stickyTag: "commercial 🎬",
+    thumbnail: "./assets/cat_brand_films.svg",
+    tools: ["Premiere Pro", "After Effects", "Color Grading", "Sound Design"],
+    videos: [
+      {
         title: "Titan Watch Commercial",
         description: "Cinematic commercial for Titan timepieces with dynamic motion and lighting.",
         url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/Ai-ad-films/titannn.mp4",
@@ -83,63 +165,6 @@ const WORK_CATEGORIES_DATA = [
         poster: "./assets/thumbnails/thumb_protiwon.jpg"
       }
     ]
-  },
-  {
-    number: "02",
-    id: "video-editing",
-    title: "Video Editing",
-    subtitle: "Commercials, reels and cinematic edits",
-    description: "Commercials, reels and cinematic edits",
-    stickyTag: "post-prod ✂️",
-    thumbnail: "./assets/cat_video_editing.svg",
-    tools: ["Premiere Pro", "Filmora", "Audio Sync", "Color Match"],
-    videos: [
-      {
-        title: "Corporate Brand & Dynamic Motion",
-        description: "Polished corporate edit with seamless graphic transitions and clean pacing.",
-        url: "./videos/video-editing/COMPANY FF.mp4",
-        poster: "./assets/thumbnails/thumb_company_ff.jpg"
-      },
-      {
-        title: "Rhythm Montage & Visual Transitions",
-        description: "High-energy timeline edit showcasing multi-layer pacing and sync sound design.",
-        url: "./videos/video-editing/Comp 1.mp4",
-        poster: "./assets/thumbnails/thumb_comp_1.jpg"
-      }
-    ]
-  },
-  {
-    number: "03",
-    id: "motion-graphics",
-    title: "Motion Graphics",
-    subtitle: "Typography, animations and explainers",
-    description: "Typography, animations and explainers",
-    stickyTag: "kinetic ⚡",
-    thumbnail: "./assets/cat_motion_graphics.svg",
-    tools: ["After Effects", "Illustrator", "Cinema 4D", "Lottie"],
-    videos: []
-  },
-  {
-    number: "04",
-    id: "vfx-compositing",
-    title: "VFX & Compositing",
-    subtitle: "Visual effects and compositing",
-    description: "Visual effects and compositing",
-    stickyTag: "vfx 💥",
-    thumbnail: "./assets/cat_animation.svg",
-    tools: ["Nuke", "Fusion", "After Effects", "Photoshop"],
-    videos: []
-  },
-  {
-    number: "05",
-    id: "product-films",
-    title: "Product Films",
-    subtitle: "Product advertisements",
-    description: "Product advertisements",
-    stickyTag: "commercial 🎬",
-    thumbnail: "./assets/cat_brand_films.svg",
-    tools: ["Premiere Pro", "After Effects", "Color Grading", "Sound Design"],
-    videos: []
   },
   {
     number: "06",
