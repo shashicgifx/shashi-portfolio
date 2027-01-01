@@ -55,13 +55,13 @@ const WORK_CATEGORIES_DATA = [
       {
         title: "Corporate Brand & Dynamic Motion",
         description: "Polished corporate edit with seamless graphic transitions and clean pacing.",
-        url: "./videos/video-editing/COMPANY FF.mp4",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/VideoEditing/COMPANY.FF.mp4",
         poster: "./assets/thumbnails/thumb_company_ff.jpg"
       },
       {
         title: "Rhythm Montage & Visual Transitions",
         description: "High-energy timeline edit showcasing multi-layer pacing and sync sound design.",
-        url: "./videos/video-editing/Comp 1.mp4",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/VideoEditing/Comp.1.mp4",
         poster: "./assets/thumbnails/thumb_comp_1.jpg"
       }
     ]
