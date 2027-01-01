@@ -17,28 +17,28 @@ const WORK_CATEGORIES_DATA = [
     tools: ["Runway Gen-3", "Higgsfield", "Premiere Pro", "Claude AI"],
     videos: [
       {
-        title: "Our India - Cinematic Heritage Film",
+        title: "Godzilla — Cinematic AI Film",
+        description: "Narrative AI film highlighting atmospheric scale, drama, and craftsmanship.",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/AiFilms/GODY.BAB_fi.mp4",
+        poster: "./assets/thumbnails/thumb_gody_bab.jpg"
+      },
+      {
+        title: "Hanuman — Mythological AI Film",
+        description: "Atmospheric AI mythological showcase with polished cinematography and color grading.",
+        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/AiFilms/for.yttt.mp4",
+        poster: "./assets/thumbnails/thumb_for_yttt.jpg"
+      },
+      {
+        title: "Our India — Cinematic Heritage Film",
         description: "Epic cultural storytelling celebrating Indian heritage, architecture, and spirit.",
         url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/AiFilms/OUR.INDIA.mp4",
         poster: "./assets/thumbnails/thumb_our_india.jpg"
-      },
-      {
-        title: "Gody Bab Cinematic Brand Story",
-        description: "Narrative film highlighting vision, lifestyle, and craftsmanship.",
-        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/AiFilms/GODY.BAB_fi.mp4",
-        poster: "./assets/thumbnails/thumb_gody_bab.jpg"
       },
       {
         title: "Christmas AI Short Film",
         description: "Festive AI-generated storytelling sequence with atmospheric lighting and pacing.",
         url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/AiFilms/christmas.mp4",
         poster: "./assets/video_poster.png"
-      },
-      {
-        title: "Brand Vision & Identity",
-        description: "Atmospheric AI film showcase with polished cinematography and color grading.",
-        url: "https://github.com/shashicgifx/shashi-portfolio/releases/download/AiFilms/for.yttt.mp4",
-        poster: "./assets/thumbnails/thumb_for_yttt.jpg"
       }
     ]
   },

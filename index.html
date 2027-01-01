@@ -1830,9 +1830,56 @@
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: contain;
+      object-fit: cover;
       background: #08080B;
       border: none;
+    }
+
+    .direct-media-frame.is-portrait video {
+      object-fit: contain;
+    }
+
+    .direct-video-hud {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .direct-hud-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 15, 20, 0.72);
+      backdrop-filter: blur(8px);
+      color: #FFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .direct-hud-btn:hover {
+      transform: scale(1.06);
+      background: var(--yellow);
+      color: #111;
+      border-color: #111;
+    }
+
+    .direct-hud-btn.is-unmuted {
+      background: var(--yellow);
+      color: #111;
+      border-color: #111;
     }
 
     .direct-play-overlay {
@@ -3560,16 +3607,36 @@
             const isPhotoCat = cat.id === 'photography';
             const itemsHtml = vList.map((v, idx) => {
               const isPhoto = isPhotoCat || (v.url && v.url.match(/\.(jpg|jpeg|png|webp|avif|gif)$/i));
-              const posterSrc = v.poster || (isPhoto ? v.url : './assets/video_poster.png');
+              const isEmbed = v.url && (v.url.includes('youtube.com') || v.url.includes('youtu.be') || v.url.includes('vimeo.com'));
+              const posterSrc = encodeURI(v.poster || (isPhoto ? v.url : './assets/video_poster.png'));
+              const safeUrl = v.url ? encodeURI(v.url) : '';
+
+              let mediaInner = '';
+              if (isPhoto || isEmbed) {
+                mediaInner = `
+                  <img src="${posterSrc}" alt="${v.title || 'Work preview'}" class="direct-media-poster" loading="lazy" />
+                  ${isPhoto ? '' : `
+                    <div class="direct-play-overlay">
+                      <span class="direct-play-btn">▶ PLAY</span>
+                    </div>
+                  `}
+                `;
+              } else {
+                mediaInner = `
+                  <video class="direct-autoplay-video" autoplay muted loop playsinline preload="metadata" poster="${posterSrc}" onloadedmetadata="if(this.videoWidth&&this.videoHeight){var f=this.closest('.direct-media-frame');if(f&&this.videoHeight>this.videoWidth){f.classList.add('is-portrait');f.style.aspectRatio=this.videoWidth+'/'+this.videoHeight;}}">
+                    <source src="${safeUrl}" type="video/mp4" />
+                  </video>
+                  <div class="direct-video-hud">
+                    <button type="button" class="direct-hud-btn direct-toggle-play" title="Play / Pause">⏸ Pause</button>
+                    <button type="button" class="direct-hud-btn direct-toggle-mute" title="Mute / Unmute">🔇 Mute</button>
+                  </div>
+                `;
+              }
+
               return `
                 <div class="direct-media-item" style="transition-delay: ${Math.min(idx * 65, 390)}ms;">
-                  <div class="direct-media-frame ${isPhoto ? 'is-photo' : ''}" data-cat-id="${cat.id}" data-video-idx="${idx}" tabindex="0" role="button" aria-label="Play ${v.title || 'Media'}">
-                    <img src="${posterSrc}" alt="${v.title || 'Work preview'}" class="direct-media-poster" loading="lazy" onload="if(this.naturalWidth&&this.naturalHeight){var f=this.closest('.direct-media-frame');if(f&&!f.classList.contains('is-playing')){f.style.aspectRatio=this.naturalWidth+'/'+this.naturalHeight;if(this.naturalHeight>this.naturalWidth){f.classList.add('is-portrait');}}}" />
-                    ${isPhoto ? '' : `
-                      <div class="direct-play-overlay">
-                        <span class="direct-play-btn">▶ PLAY</span>
-                      </div>
-                    `}
+                  <div class="direct-media-frame ${isPhoto ? 'is-photo' : ''} ${(!isPhoto && !isEmbed) ? 'is-playing' : ''}" data-cat-id="${cat.id}" data-video-idx="${idx}" tabindex="0" role="button" aria-label="Play ${v.title || 'Media'}">
+                    ${mediaInner}
                   </div>
                   <div class="direct-media-caption">
                     <span class="direct-media-title">${v.title || 'Untitled'}</span>
@@ -3604,7 +3671,7 @@
           directList.appendChild(block);
         });
 
-        // Inline click-to-play & photo lightbox
+        // Inline video HUD controls (Play/Pause & Mute/Unmute) + photo/embed click
         directList.addEventListener('click', (e) => {
           const expandBtn = e.target.closest('.direct-media-expand');
           if (expandBtn) {
@@ -3614,8 +3681,54 @@
             return;
           }
 
+          const muteBtn = e.target.closest('.direct-toggle-mute');
+          if (muteBtn) {
+            e.stopPropagation();
+            const frame = muteBtn.closest('.direct-media-frame');
+            const vid = frame ? frame.querySelector('video') : null;
+            if (!vid) return;
+            if (vid.muted) {
+              // Mute all other videos so audio never clashes
+              directList.querySelectorAll('video').forEach(other => {
+                other.muted = true;
+                const otherBtn = other.closest('.direct-media-frame')?.querySelector('.direct-toggle-mute');
+                if (otherBtn) {
+                  otherBtn.textContent = '🔇 Mute';
+                  otherBtn.classList.remove('is-unmuted');
+                }
+              });
+              vid.muted = false;
+              muteBtn.textContent = '🔊 Sound';
+              muteBtn.classList.add('is-unmuted');
+              if (vid.paused) vid.play().catch(() => {});
+            } else {
+              vid.muted = true;
+              muteBtn.textContent = '🔇 Mute';
+              muteBtn.classList.remove('is-unmuted');
+            }
+            return;
+          }
+
+          const playBtn = e.target.closest('.direct-toggle-play');
           const frame = e.target.closest('.direct-media-frame');
-          if (!frame || frame.classList.contains('is-playing')) return;
+          if (!frame) return;
+
+          const inlineVid = frame.querySelector('video.direct-autoplay-video');
+          if (inlineVid) {
+            const pBtn = playBtn || frame.querySelector('.direct-toggle-play');
+            if (inlineVid.paused) {
+              inlineVid.dataset.userPaused = 'false';
+              inlineVid.play().catch(() => {});
+              if (pBtn) pBtn.textContent = '⏸ Pause';
+            } else {
+              inlineVid.dataset.userPaused = 'true';
+              inlineVid.pause();
+              if (pBtn) pBtn.textContent = '▶ Play';
+            }
+            return;
+          }
+
+          if (frame.classList.contains('is-playing')) return;
 
           const cId = frame.getAttribute('data-cat-id');
           const vIdx = parseInt(frame.getAttribute('data-video-idx'), 10);
@@ -3629,11 +3742,28 @@
             return;
           }
 
-          // Pause any other currently playing inline videos
-          directList.querySelectorAll('video').forEach(vid => vid.pause());
-
           frame.classList.add('is-playing');
           frame.innerHTML = buildMediaPlayerHtml(v, true);
+        });
+
+        // Smart Viewport Autoplay (plays muted when visible, pauses when scrolled away)
+        const videoAutoplayObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const vid = entry.target;
+            const pBtn = vid.closest('.direct-media-frame')?.querySelector('.direct-toggle-play');
+            if (entry.isIntersecting) {
+              if (vid.dataset.userPaused !== 'true') {
+                vid.play().catch(() => {});
+                if (pBtn) pBtn.textContent = '⏸ Pause';
+              }
+            } else {
+              vid.pause();
+            }
+          });
+        }, { threshold: 0.25 });
+
+        directList.querySelectorAll('video.direct-autoplay-video').forEach(vid => {
+          videoAutoplayObserver.observe(vid);
         });
 
         // Scroll Reveal Animation via IntersectionObserver
